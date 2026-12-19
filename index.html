@@ -11,7 +11,7 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #cccccc;
+            background-color: #000000;
             font-family: Arial, sans-serif;
             display: flex;
             flex-direction: column;
@@ -21,18 +21,27 @@
             padding: 20px;
         }
         .top-text {
-            color: #666666;
+            color: #888888;
             font-size: 18px;
             margin-bottom: 25px;
         }
-        .card {
-            background-color: #ffffff;
+        .card-link {
+            text-decoration: none;
             width: 100%;
             max-width: 500px;
+        }
+        .card {
+            background-color: #cccccc;
+            width: 100%;
             border-radius: 16px;
             padding: 40px 30px;
             text-align: center;
             box-shadow: 0 0 20px #ff2b4a, 0 0 40px rgba(255, 43, 74, 0.4);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: scale(1.02);
         }
         h2 {
             color: #000000;
@@ -40,12 +49,12 @@
             margin-bottom: 12px;
         }
         .subtitle {
-            color: #888888;
+            color: #666666;
             font-size: 18px;
             margin-bottom: 40px;
         }
         .video-placeholder {
-            background-color: #e0e0e0;
+            background-color: #b0b0b0;
             border-radius: 50%;
             width: 80px;
             height: 80px;
@@ -53,14 +62,58 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        .card:hover .video-placeholder {
+            background-color: #c0c0c0;
         }
         .play-icon {
             width: 0;
             height: 0;
             border-top: 16px solid transparent;
             border-bottom: 16px solid transparent;
-            border-left: 24px solid #888888;
+            border-left: 24px solid #666666;
             margin-left: 4px;
+        }
+
+        /* Janela de carregamento */
+        .loading-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .loading-modal.show {
+            display: flex;
+        }
+        .loading-title {
+            color: #aaaaaa;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #444444;
+            border-top: 4px solid #ff2b4a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-text {
+            color: #ffffff;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -68,14 +121,40 @@
 
     <p class="top-text">Aproveite!</p>
 
-    <div class="card">
-        <h2>2v1</h2>
-        <p class="subtitle">Clique para assistir</p>
+    <!-- Cartão clicável -->
+    <a href="#" class="card-link" id="openLink">
+        <div class="card">
+            <h2>2v1</h2>
+            <p class="subtitle">Clique para assistir</p>
 
-        <div class="video-placeholder">
-            <div class="play-icon"></div>
+            <div class="video-placeholder">
+                <div class="play-icon"></div>
+            </div>
         </div>
+    </a>
+
+    <!-- Tela de carregamento -->
+    <div class="loading-modal" id="loadingModal">
+        <p class="loading-title">Verifique sua conexão à internet.</p>
+        <div class="spinner"></div>
+        <p class="loading-text">Carregando...</p>
     </div>
+
+    <script>
+        const cardLink = document.getElementById('openLink');
+        const loadingModal = document.getElementById('loadingModal');
+
+        cardLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            loadingModal.classList.add('show');
+            
+            // Aqui você coloca o link de destino no lugar de "#" abaixo
+            setTimeout(function() {
+                window.open('COLOQUE_SEU_LINK_AQUI', '_blank');
+                loadingModal.classList.remove('show');
+            }, 2000); // Mostra a tela de carregamento por 2 segundos antes de abrir
+        });
+    </script>
 
 </body>
 </html>
