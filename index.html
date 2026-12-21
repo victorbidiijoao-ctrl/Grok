@@ -169,7 +169,7 @@
     <!-- Cartão clicável -->
     <a href="#" class="card-link" id="openLink">
         <div class="card">
-            <h2>virginia</h2>
+            <h2>Md julie</h2>
             <p class="subtitle">Clique para assistir</p>
 
             <div class="video-placeholder">
@@ -205,6 +205,43 @@
 </html>
 
 
+  <!-- Cartão clicável -->
+    <a href="#" class="card-link" id="openLink">
+        <div class="card">
+            <h2>Ricardinho</h2>
+            <p class="subtitle">Clique para assistir</p>
+
+            <div class="video-placeholder">
+                <div class="play-icon"></div>
+            </div>
+        </div>
+    </a>
+
+    <!-- Tela de carregamento -->
+    <div class="loading-modal" id="loadingModal">
+        <p class="loading-title">Verifique sua conexão à internet.</p>
+        <div class="spinner"></div>
+        <p class="loading-text">Carregando...</p>
+    </div>
+
+    <script>
+        const cardLink = document.getElementById('openLink');
+        const loadingModal = document.getElementById('loadingModal');
+
+        cardLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            loadingModal.classList.add('show');
+            
+            // Aqui você coloca o link de destino no lugar de "#" abaixo
+            setTimeout(function() {
+                window.open('COLOQUE_SEU_LINK_AQUI', '_blank');
+                loadingModal.classList.remove('show');
+            }, 2000); // Mostra a tela de carregamento por 10 minutos antes de abrir
+        });
+    </script>
+
+</body>
+</html>
 
 
 
